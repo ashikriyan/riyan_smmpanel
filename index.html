@@ -1,602 +1,427 @@
-
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Riyan SMM Panel</title>
+  <title>Riyan SMM Panel — BOOST YOUR SOCIAL MEDIA</title>
   <style>
     :root {
-      --navy: #0c3b6b;
-      --blue-bg: #1d5799;
-      --green: #58cf6a;
-      --green-dark: #43b555;
-      --white: #ffffff;
-      --text-light: #f8fafc;
-      --text-dark: #1e293b;
+      --bg-deep: #071326;
+      --bg-mid: #0e2547;
+      --card-bg: #111c33;
+      --card-soft: #182746;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --cyan: #38bdf8;
+      --gold: #fbbf24;
+      --pink: #f472b6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.12);
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(180deg, #1b5496 0%, #2466ad 52%, #194c87 100%);
-      color: var(--text-light);
+      background: radial-gradient(circle at top, #173663 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text);
       padding-bottom: 96px;
     }
 
+    /* Top Bar & Unique Logo */
     .topbar {
-      background: #0b2f54;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 19, 38, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
       padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
-    .brand-box {
-      background: #07090e;
-      padding: 8px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(255,255,255,0.12);
+    .logo-wrap {
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
     }
-    .brand-title {
-      font-weight: 800;
+    .logo-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f472b6 0%, #fbbf24 50%, #22c55e 100%);
+      padding: 2px;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.25);
+      flex-shrink: 0;
+    }
+    .logo-badge-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      background: #081120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-text-group { display: flex; flex-direction: column; }
+    .logo-name {
       font-size: 18px;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, #ff7eb3, #ffd166, #6ee7b7);
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      line-height: 1.05;
+      background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 48%, #86efac 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .brand-sub {
-      font-size: 9px;
-      letter-spacing: 1px;
-      color: #cbd5e1;
-      text-transform: uppercase;
+    .logo-tag {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      margin-top: 2px;
     }
-    .top-right { display: flex; align-items: center; gap: 8px; }
-    .pill {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
+
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .bal-pill {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .role-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
       padding: 6px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
     }
-    .hamburger {
-      width: 44px;
-      height: 40px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.55);
-      background: #1d5799;
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-soft);
       color: #fff;
-      font-size: 20px;
+      font-size: 18px;
       cursor: pointer;
     }
+
     .drawer {
-      background: #0e3763;
-      padding: 10px 14px;
+      background: #0b1a33;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
       display: grid;
       gap: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
     }
 
     .container {
-      max-width: 460px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 22px 18px 0;
+      padding: 18px 16px 0;
     }
 
-    .hero-copy {
-      text-align: center;
-      margin-bottom: 24px;
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(244, 114, 182, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
     }
-    .hero-line-1 {
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.25;
-      color: #fff;
-    }
-    .hero-line-2 {
-      font-size: 32px;
+    .hero-title {
+      margin: 0;
+      font-size: 22px;
       font-weight: 800;
-      line-height: 1.15;
-      color: #fff;
-      margin-top: 2px;
+      letter-spacing: 0.2px;
     }
-    .hero-line-2 span { font-weight: 500; }
-
-    .input-pill {
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .client-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
-      background: var(--white);
-      border-radius: 999px;
-      padding: 6px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
-    }
-    .icon-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-    .input-pill input {
-      flex: 1;
-      border: 0;
-      outline: none;
-      background: transparent;
-      padding: 10px 14px;
-      font-size: 16px;
-      color: var(--text-dark);
-    }
-    .input-pill input::placeholder { color: #64748b; }
-
-    .btn-green-pill {
-      width: 100%;
-      border: 0;
-      border-radius: 999px;
-      background: var(--green);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 600;
-      padding: 13px 18px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
-    }
-    .btn-green-pill:active { background: var(--green-dark); }
-
-    .remember-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 16px;
-    }
-    .remember-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 16px;
-      color: #fff;
-      cursor: pointer;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.45);
-      min-width: 240px;
-      justify-content: center;
-    }
-    .remember-label input { width: 17px; height: 17px; margin: 0; accent-color: var(--green); }
-
-    .forgot-wrap {
-      text-align: center;
-      margin-top: 16px;
-      margin-bottom: 14px;
-    }
-    .link-plain {
-      background: none;
-      border: 0;
-      color: #fff;
-      font-size: 16px;
-      cursor: pointer;
-      padding: 4px 14px 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.45);
-    }
-
-    .google-pill {
-      width: 100%;
-      border: 0;
-      border-radius: 999px;
-      background: var(--green);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 600;
-      padding: 12px 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.16);
-    }
-    .google-pill:active { background: var(--green-dark); }
-    .g-mark {
-      background: #fff;
-      color: #ea4335;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 15px;
+      flex-wrap: wrap;
+      font-size: 13px;
     }
 
-    .signup-block {
-      text-align: center;
-      margin-top: 22px;
-    }
-    .signup-q {
-      font-size: 16px;
-      color: #fff;
-      margin-bottom: 12px;
-    }
-
-    .scene-footer {
-      margin-top: 24px;
-      background: rgba(8, 34, 64, 0.45);
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .social-strip {
-      display: flex;
-      justify-content: space-around;
-      font-size: 18px;
-      opacity: 0.85;
-      margin-bottom: 6px;
-    }
-    .wa-float {
-      position: fixed;
-      left: 16px;
-      bottom: 18px;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #25d366;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
-      z-index: 60;
-      border: 2px solid rgba(255,255,255,0.65);
-    }
-
-    .panel-card {
-      background: #111827;
-      border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 16px;
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 18px;
-      margin-top: 14px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
-    .panel-card label { display: block; font-size: 13px; color: #cbd5e1; margin: 12px 0 6px; }
-    .panel-card input, .panel-card select {
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #cbd5e1;
+      margin: 12px 0 6px;
+    }
+    input, select {
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #090d16;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #081020;
       color: #fff;
       font-size: 15px;
+      outline: none;
     }
-    .btn-sm {
+    input:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn {
       width: 100%;
       margin-top: 12px;
-      padding: 11px 14px;
+      padding: 12px 16px;
       border: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .btn-blue { background: #3b82f6; color: #fff; }
-    .btn-dark { background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); }
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+    .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+    .btn-blue {
+      background: #2563eb;
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--card-soft);
+      color: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
     .qr-box {
-      background: #1e293b;
-      border: 1px dashed rgba(255,255,255,0.25);
-      border-radius: 12px;
+      background: var(--card-soft);
+      border: 1px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
       padding: 14px;
       text-align: center;
       margin-top: 10px;
     }
     .qr-box img {
-      max-width: 220px;
+      max-width: 210px;
       width: 100%;
-      border-radius: 10px;
+      border-radius: 12px;
       display: block;
       margin: 0 auto 10px;
       background: #fff;
       padding: 8px;
     }
-    .upi-chip {
+    .upi-box {
       display: inline-block;
-      background: #090d16;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-weight: 700;
+      background: #081020;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-weight: 800;
+      color: var(--gold);
       user-select: all;
     }
-    .item {
-      background: #1e293b;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      padding: 11px;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    .hint { font-size: 12px; color: #94a3b8; margin-top: 8px; line-height: 1.4; }
-    .ok { color: #86efac; font-size: 14px; margin-top: 10px; text-align: center; }
-    .err { color: #fca5a5; font-size: 14px; margin-top: 10px; text-align: center; }
-    .hidden { display: none; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
-    }
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      color: #1f2937;
-      border-radius: 18px;
-      padding: 20px;
-      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
-    }
-    .g-acc-btn {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 11px 12px;
-      margin-top: 10px;
-      cursor: pointer;
-      text-align: left;
-      color: #0f172a;
-    }
-    .g-acc-btn:hover { background: #eff6ff; border-color: #93c5fd; }
-    .g-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #1d4ed8;
-      color: #fff;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .modal-card input {
-      width: 100%;
+    .total-row {
+      margin-top: 12px;
       padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: var(--card-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 14px;
-      color: #0f172a;
+    }
+    .history-item {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
       margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .ok { color: #86efac; font-size: 13.5px; margin-top: 10px; font-weight: 600; }
+    .err { color: #fca5a5; font-size: 13.5px; margin-top: 10px; font-weight: 600; }
+    .muted { color: var(--muted); font-size: 12.5px; }
+    .hidden { display: none !important; }
+
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      font-size: 13.5px;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      z-index: 50;
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-box">
-      <div class="brand-title">Riyan SMM Panel</div>
-      <div class="brand-sub">BOOST YOUR SOCIAL MEDIA</div>
-    </div>
-    <div class="top-right">
-      <span class="pill" id="rolePill">Guest</span>
-      <span class="pill" id="balPill">₹0.00</span>
-      <button type="button" class="hamburger" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="logo-wrap" href="#top" onclick="return false;">
+      <div class="logo-badge">
+        <div class="logo-badge-inner">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 16L10 10L14 14L20 7" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 7H20V12" stroke="#fbbf24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="6" cy="18" r="2" fill="#22c55e"/>
+          </svg>
+        </div>
+      </div>
+      <div class="logo-text-group">
+        <span class="logo-name">RIYAN SMM</span>
+        <span class="logo-tag">BOOST YOUR SOCIAL MEDIA</span>
+      </div>
+    </a>
+
+    <div class="top-actions">
+      <span class="role-pill" id="rolePill">Client</span>
+      <span class="bal-pill" id="balPill">₹0.00</span>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
     </div>
   </header>
 
   <div class="drawer hidden" id="drawer">
-    <button type="button" class="btn-sm btn-dark" id="goSignInBtn" style="margin:0;">Sign In</button>
-    <button type="button" class="btn-sm btn-dark" id="goSignUpBtn" style="margin:0;">Sign Up (Google / Email)</button>
-    <button type="button" class="btn-sm btn-dark" id="goForgotBtn" style="margin:0;">Forgot Password</button>
-    <button type="button" class="btn-sm btn-dark" id="goOwnerBtn" style="margin:0;">Owner Access</button>
-    <button type="button" class="btn-sm btn-dark hidden" id="logoutBtn" style="margin:0;">Logout</button>
+    <button type="button" class="btn btn-ghost" id="drawerPanelBtn" style="margin:0;">Direct Panel</button>
+    <button type="button" class="btn btn-ghost" id="drawerSwitchClientBtn" style="margin:0;">Switch / Set Client Email</button>
+    <button type="button" class="btn btn-ghost" id="drawerOwnerBtn" style="margin:0;">Owner PIN Access</button>
   </div>
 
-  <div class="container">
-    <div id="loginScreen">
-      <div class="hero-copy">
-        <div class="hero-line-1">The best SMM panel</div>
-        <div class="hero-line-2">you will need! <span>Since 2026</span></div>
+  <main class="container">
+    <section class="hero-banner">
+      <h1 class="hero-title">Instant SMM Panel</h1>
+      <p class="hero-sub">No login wall. Add funds via UPI, approve balance, and place orders directly.</p>
+      <div class="client-bar">
+        <div>Active Account: <strong id="activeAccountLabel">guest.client@riyansmm.com</strong></div>
+        <button type="button" class="btn-ghost" id="quickEmailBtn" style="padding:6px 11px;border-radius:999px;font-size:12px;cursor:pointer;">Change Email</button>
+      </div>
+    </section>
+
+    <!-- Optional Client Email Switcher -->
+    <section class="card hidden" id="clientEmailCard">
+      <h3>Client Account Email</h3>
+      <label for="clientEmailInput">Email Address</label>
+      <input id="clientEmailInput" type="email" placeholder="client@gmail.com" />
+      <button type="button" class="btn btn-primary" id="saveClientEmailBtn">Save &amp; Continue</button>
+      <button type="button" class="btn btn-ghost" id="cancelClientEmailBtn">Back to Panel</button>
+      <div id="clientEmailMsg"></div>
+    </section>
+
+    <!-- Optional Owner PIN Modal/Card -->
+    <section class="card hidden" id="ownerAuthCard">
+      <h3>Owner PIN Access</h3>
+      <label for="ownerPinInput">Owner Security PIN</label>
+      <input id="ownerPinInput" type="password" placeholder="Enter PIN (default: 2026)" />
+      <button type="button" class="btn btn-blue" id="unlockOwnerBtn">Unlock Owner Controls</button>
+      <button type="button" class="btn btn-ghost" id="exitOwnerBtn">Back to Client View</button>
+      <div id="ownerAuthMsg"></div>
+    </section>
+
+    <!-- Direct Deposit Card -->
+    <section class="card" id="depositCard">
+      <h2>Deposit Funds (UPI)</h2>
+      <div class="qr-box">
+        <img
+          id="qrImg"
+          src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=upi%3A%2F%2Fpay%3Fpa%3DHaquedeepika%40fam%26pn%3DRiyan%2520SMM%2520Panel%26cu%3DINR"
+          alt="UPI QR Code"
+        />
+        <div class="muted" style="margin-bottom:6px;">Scan QR or pay to UPI ID:</div>
+        <div class="upi-box" id="upiDisplay">Haquedeepika@fam</div>
       </div>
 
-      <div class="input-pill">
-        <span class="icon-circle">👤</span>
-        <input id="liEmail" type="email" placeholder="Email" autocomplete="email" />
+      <label for="depAmount">Amount (₹)</label>
+      <input id="depAmount" type="number" min="1" placeholder="e.g. 200" />
+
+      <label for="depUtr">UTR / Transaction Reference</label>
+      <input id="depUtr" type="text" placeholder="Enter UTR number" />
+
+      <button type="button" class="btn btn-primary" id="submitDepositBtn">Submit Deposit</button>
+      <div id="depositMsg"></div>
+    </section>
+
+    <!-- Direct Order Card -->
+    <section class="card">
+      <h2>Place New Order</h2>
+      <label for="serviceSelect">Select Service</label>
+      <select id="serviceSelect"></select>
+
+      <label for="orderLink">Target Link / Username</label>
+      <input id="orderLink" type="text" placeholder="https://instagram.com/yourprofile" />
+
+      <label for="orderQty">Quantity</label>
+      <input id="orderQty" type="number" min="1" value="100" />
+
+      <div class="total-row">
+        <span>Total Price</span>
+        <strong id="orderTotal">₹0.00</strong>
       </div>
 
-      <div class="input-pill">
-        <span class="icon-circle">🔒</span>
-        <input id="liPass" type="password" placeholder="Password" autocomplete="current-password" />
-      </div>
+      <button type="button" class="btn btn-blue" id="placeOrderBtn">Place Order</button>
+      <div id="orderMsg"></div>
+    </section>
 
-      <button type="button" class="btn-green-pill" id="signInBtn">Sign in</button>
+    <!-- Owner Controls (Visible when Owner PIN unlocked) -->
+    <section class="card hidden" id="ownerControlsCard">
+      <h2>Owner Controls</h2>
+      <button type="button" class="btn btn-primary" id="addDemoBalanceBtn">+ Add ₹1,000 Balance</button>
+      <div id="ownerActionMsg"></div>
 
-      <div class="remember-wrap">
-        <label class="remember-label" for="rememberMe">
-          <input id="rememberMe" type="checkbox" />
-          <span>Remember Me</span>
-        </label>
-      </div>
+      <h3 style="margin-top:18px;">Pending Deposits</h3>
+      <div id="pendingDepositsList"></div>
 
-      <div class="forgot-wrap">
-        <button type="button" class="link-plain" id="openForgotBtn">Forgot password?</button>
-      </div>
+      <h3 style="margin-top:18px;">Add Service (Rate per 1000)</h3>
+      <label for="newSvcName">Service Name</label>
+      <input id="newSvcName" type="text" placeholder="e.g. Instagram Reels Views" />
+      <label for="newSvcRate">Rate per 1000 (₹)</label>
+      <input id="newSvcRate" type="number" min="1" step="0.5" placeholder="e.g. 25" />
+      <button type="button" class="btn btn-blue" id="addServiceBtn">Add Service</button>
+    </section>
 
-      <button type="button" class="google-pill" id="googleLoginBtn">
-        <span class="g-mark">G</span>
-        <span>Login with Google</span>
-      </button>
-
-      <div class="signup-block">
-        <div class="signup-q">Do not have an account?</div>
-        <button type="button" class="google-pill" id="googleSignUpBtn" style="margin-bottom:10px;">
-          <span class="g-mark">G</span>
-          <span>Sign up with Google</span>
-        </button>
-        <button type="button" class="btn-green-pill" id="openSignUpBtn">Sign up with Email</button>
-      </div>
-
-      <div id="loginMsg"></div>
-
-      <div style="text-align:center;margin-top:14px;">
-        <button type="button" class="link-plain" id="openOwnerLink">Owner Access</button>
-      </div>
-
-      <div class="scene-footer">
-        <div class="social-strip">
-          <span>f</span>
-          <span>𝕏</span>
-          <span>✈</span>
-          <span>◎</span>
-          <span>▶</span>
-        </div>
-        <div style="font-size:12px;color:#dbeafe;">
-          UPI: <strong>Haquedeepika@fam</strong> • WhatsApp: <strong>+91 91264 34376</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel-card hidden" id="signUpScreen">
-      <h3 style="margin:0 0 6px;">Create Client Account</h3>
-
-      <button type="button" class="google-pill" id="googleSignUpCardBtn" style="margin-top:8px;">
-        <span class="g-mark">G</span>
-        <span>Sign up with Google</span>
-      </button>
-
-      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:14px 0;" />
-
-      <label for="suEmail">Email से साइन अप करें</label>
-      <input id="suEmail" type="email" placeholder="yourname@gmail.com" />
-      <label for="suPass">Password (optional - auto set if blank)</label>
-      <input id="suPass" type="password" placeholder="e.g. Riyan#9126" />
-      <button type="button" class="btn-sm btn-green-pill" id="createAccBtn">Sign up</button>
-      <button type="button" class="btn-sm btn-dark" id="backLogin1">Back to Sign in</button>
-      <div id="signUpMsg"></div>
-    </div>
-
-    <div class="panel-card hidden" id="forgotScreen">
-      <h3 style="margin:0 0 6px;">Forgot Password</h3>
-      <div class="hint">अपना ईमेल डालकर नया पासवर्ड तुरंत सेट करें।</div>
-      <label for="fpEmail">Account Email</label>
-      <input id="fpEmail" type="email" placeholder="yourname@gmail.com" />
-      <label for="fpPass">New Password</label>
-      <input id="fpPass" type="password" placeholder="New password" />
-      <button type="button" class="btn-sm btn-blue" id="resetPassBtn">Reset Password</button>
-      <button type="button" class="btn-sm btn-dark" id="backLogin2">Back to Sign in</button>
-      <div id="fpMsg"></div>
-    </div>
-
-    <div class="panel-card hidden" id="ownerScreen">
-      <h3 style="margin:0 0 6px;">Owner Restricted Access</h3>
-      <label for="ownEmail">Owner Email</label>
-      <input id="ownEmail" type="email" placeholder="owner@gmail.com" />
-      <label for="ownPass">Owner Password</label>
-      <input id="ownPass" type="password" placeholder="Owner password" />
-      <label for="ownPin">Security PIN</label>
-      <input id="ownPin" type="password" placeholder="4-6 digit PIN" />
-      <button type="button" class="btn-sm btn-blue" id="ownUnlockBtn">Save & Unlock Owner Panel</button>
-      <button type="button" class="btn-sm btn-dark" id="backLogin3">Back to Sign in</button>
-      <div id="ownMsg"></div>
-    </div>
-
-    <div class="panel-card hidden" id="dashboardScreen">
-      <div id="welcomeBar" class="item" style="margin-top:0;margin-bottom:12px;background:#0f172a;">
-        Logged in as: <strong id="activeUserLabel">-</strong>
-      </div>
-
-      <div id="depositBox">
-        <h3 style="margin:0 0 8px;">Add Funds via UPI</h3>
-        <div class="qr-box">
-          <img
-            id="qrImg"
-            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=upi%3A%2F%2Fpay%3Fpa%3DHaquedeepika%40fam%26pn%3DRiyan%2520SMM%2520Panel%26cu%3DINR"
-            alt="UPI Payment QR"
-          />
-          <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;">UPI ID:</div>
-          <div class="upi-chip" id="upiLabel">Haquedeepika@fam</div>
-        </div>
-        <label for="depAmt">Amount (₹)</label>
-        <input id="depAmt" type="number" min="1" placeholder="100" />
-        <label for="depUtr">UTR / Reference ID</label>
-        <input id="depUtr" type="text" placeholder="12-digit UTR" />
-        <button type="button" class="btn-sm btn-green-pill" id="depSubmitBtn">Submit Deposit Request</button>
-        <div id="depMsg"></div>
-        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
-      </div>
-
-      <h3 style="margin:0 0 8px;">Place New Order</h3>
-      <label for="svcSelect">Select Service</label>
-      <select id="svcSelect"></select>
-      <label for="ordLink">Target Link / Username</label>
-      <input id="ordLink" type="text" placeholder="https://instagram.com/yourpage" />
-      <label for="ordQty">Quantity</label>
-      <input id="ordQty" type="number" min="1" value="100" />
-      <div style="margin-top:10px;font-size:14px;">
-        Total: <strong id="ordTotal">₹0.00</strong>
-      </div>
-      <button type="button" class="btn-sm btn-blue" id="ordSubmitBtn">Place Order</button>
-      <div id="ordMsg"></div>
-
-      <div id="ownerBox" class="hidden">
-        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
-        <h3 style="margin:0 0 8px;">Owner Controls</h3>
-        <button type="button" class="btn-sm btn-green-pill" id="ownerAddBalBtn">+ Add ₹1,000 Test Balance</button>
-        <div id="ownToolMsg"></div>
-
-        <h4 style="margin:16px 0 6px;">Pending Deposits</h4>
-        <div id="pendingList"></div>
-
-        <h4 style="margin:16px 0 6px;">Add Service (Rate per 1000)</h4>
-        <input id="svcName" type="text" placeholder="Service name" />
-        <input id="svcRate" type="number" min="1" step="0.1" placeholder="Rate per 1000 (₹)" style="margin-top:8px;" />
-        <button type="button" class="btn-sm btn-blue" id="addSvcBtn">Add Service</button>
-      </div>
-
-      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
-      <h3 style="margin:0 0 8px;">Orders & Deposits</h3>
-      <div id="historyList"></div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop hidden" id="googleModal">
-    <div class="modal-card">
-      <div style="font-weight:800;font-size:18px;color:#0f172a;">Choose a Google Account</div>
-      <div style="font-size:13px;color:#475569;margin-top:4px;">to continue to <strong>Riyan SMM Panel</strong></div>
-      <div id="googleAccList"></div>
-      <div style="margin-top:14px;border-top:1px solid #e2e8f0;padding-top:10px;">
-        <div style="font-size:12px;color:#475569;">या कोई नया Google नाम लिखें:</div>
-        <input id="customGoogleHandle" type="text" placeholder="e.g. riyan.official" />
-        <button type="button" class="btn-sm btn-blue" id="confirmCustomGoogleBtn" style="margin-top:8px;">Continue with Google</button>
-      </div>
-      <button type="button" class="btn-sm btn-dark" id="closeGoogleModalBtn" style="background:#e2e8f0;color:#0f172a;">Cancel</button>
-    </div>
-  </div>
+    <!-- Orders & Deposits History -->
+    <section class="card">
+      <h2>Orders &amp; Deposits</h2>
+      <div id="historyContainer"></div>
+    </section>
+  </main>
 
   <a
     class="wa-float"
-    id="waFloat"
-    href="https://wa.me/919126434376?text=Hello%20Riyan%20SMM%20Panel%2C%20mujhe%20help%20chahiye."
+    id="waBtn"
+    href="https://wa.me/919126434376?text=Hello%20Riyan%20SMM%20Panel%2C%20I%20need%20support."
     target="_blank"
     rel="noopener"
-    aria-label="WhatsApp Support"
-  >WA</a>
+  >WhatsApp Support</a>
 
   <script>
     (function () {
@@ -604,35 +429,188 @@
         upiId: "Haquedeepika@fam",
         payeeName: "Riyan SMM Panel",
         whatsapp: "919126434376",
-        customQrFile: "qr-code.png"
+        customQrFile: "qr-code.png",
+        defaultOwnerPin: "2026"
       };
-      const KEY = "riyan_smm_panel_v7";
+      const STORAGE_KEY = "riyan_smm_direct_v1";
       const defaultServices = [
-        { id: "s1", name: "Instagram Followers (Fast)", rate: 120 },
-        { id: "s2", name: "Instagram Likes (Real)", rate: 35 },
-        { id: "s3", name: "Telegram Post Views", rate: 15 },
-        { id: "s4", name: "YouTube Views (Retention)", rate: 140 }
+        { id: "svc_ig_f", name: "Instagram Followers (Fast)", rate: 120 },
+        { id: "svc_ig_l", name: "Instagram Likes (Real)", rate: 35 },
+        { id: "svc_tg_v", name: "Telegram Post Views", rate: 15 },
+        { id: "svc_yt_v", name: "YouTube Views (Retention)", rate: 140 }
       ];
-      let memoryFallback = null;
 
-      function defaultState() {
+      let memoryState = null;
+
+      function createInitialState() {
         return {
-          owner: null,
-          clients: [],
+          activeEmail: "client@riyansmm.com",
+          isOwner: false,
+          ownerPin: CONFIG.defaultOwnerPin,
+          balances: { "client@riyansmm.com": 0 },
           services: defaultServices.slice(),
           deposits: [],
-          orders: [],
-          session: null,
-          rememberedEmail: ""
+          orders: []
         };
       }
 
       function loadState() {
         try {
-          const raw = window.localStorage.getItem(KEY);
+          const raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) {
-            const init = defaultState();
+            const init = createInitialState();
             saveState(init);
             return init;
           }
-          return
+          return JSON.parse(raw);
+        } catch (err) {
+          if (!memoryState) memoryState = createInitialState();
+          return memoryState;
+        }
+      }
+
+      function saveState(next) {
+        memoryState = next;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch (err) {}
+      }
+
+      let state = loadState();
+      const $ = (id) => document.getElementById(id);
+
+      function getBalance(email) {
+        return Number((state.balances && state.balances[email]) || 0);
+      }
+
+      function setBalance(email, amount) {
+        if (!state.balances) state.balances = {};
+        state.balances[email] = Math.max(0, Number(amount || 0));
+      }
+
+      function setupLinksAndQr() {
+        $("upiDisplay").textContent = CONFIG.upiId;
+        $("waBtn").href =
+          "https://wa.me/" +
+          CONFIG.whatsapp +
+          "?text=Hello%20Riyan%20SMM%20Panel%2C%20I%20need%20support.";
+
+        const upiUri =
+          "upi://pay?pa=" +
+          encodeURIComponent(CONFIG.upiId) +
+          "&pn=" +
+          encodeURIComponent(CONFIG.payeeName) +
+          "&cu=INR";
+        const fallbackQr =
+          "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" +
+          encodeURIComponent(upiUri);
+        const imgProbe = new Image();
+        imgProbe.onload = function () { $("qrImg").src = CONFIG.customQrFile; };
+        imgProbe.onerror = function () { $("qrImg").src = fallbackQr; };
+        imgProbe.src = CONFIG.customQrFile + "?v=" + Date.now();
+      }
+
+      function updateOrderTotal() {
+        const svc = state.services.find((s) => s.id === $("serviceSelect").value) || state.services[0];
+        const qty = Math.max(0, Number($("orderQty").value || 0));
+        const total = svc ? (qty / 1000) * Number(svc.rate) : 0;
+        $("orderTotal").textContent = "₹" + total.toFixed(2);
+      }
+
+      function render() {
+        setupLinksAndQr();
+        const email = state.activeEmail || "client@riyansmm.com";
+        const bal = getBalance(email);
+
+        $("rolePill").textContent = state.isOwner ? "Owner" : "Client";
+        $("balPill").textContent = "₹" + bal.toFixed(2);
+        $("activeAccountLabel").textContent = email;
+        $("ownerControlsCard").classList.toggle("hidden", !state.isOwner);
+
+        const currentSelected = $("serviceSelect").value;
+        $("serviceSelect").innerHTML = state.services
+          .map((s) => '<option value="' + s.id + '">' + s.name + " — ₹" + s.rate + "/1k</option>")
+          .join("");
+        if (currentSelected && state.services.some((s) => s.id === currentSelected)) {
+          $("serviceSelect").value = currentSelected;
+        }
+        updateOrderTotal();
+
+        const pendingEl = $("pendingDepositsList");
+        pendingEl.innerHTML = "";
+        const pending = state.deposits.filter((d) => d.status === "Pending");
+        if (!pending.length) {
+          pendingEl.innerHTML = '<div class="history-item muted">No pending deposits.</div>';
+        } else {
+          pending.forEach((d) => {
+            const box = document.createElement("div");
+            box.className = "history-item";
+            box.innerHTML =
+              "<div><strong>" +
+              d.email +
+              "</strong> • ₹" +
+              Number(d.amount).toFixed(2) +
+              " • UTR: " +
+              d.utr +
+              "</div>";
+            const approveBtn = document.createElement("button");
+            approveBtn.type = "button";
+            approveBtn.className = "btn btn-primary";
+            approveBtn.textContent = "Approve & Credit Balance";
+            approveBtn.addEventListener("click", function () {
+              if (d.status !== "Pending") return;
+              d.status = "Approved";
+              setBalance(d.email, getBalance(d.email) + Number(d.amount));
+              saveState(state);
+              render();
+            });
+            box.appendChild(approveBtn);
+            pendingEl.appendChild(box);
+          });
+        }
+
+        const myOrders = state.orders.filter((o) => state.isOwner || o.email === email);
+        const myDeposits = state.deposits.filter((d) => state.isOwner || d.email === email);
+
+        const orderHtml = myOrders.map(
+          (o) =>
+            '<div class="history-item"><strong>Order:</strong> ' +
+            o.serviceName +
+            " (" +
+            o.qty +
+            ") • ₹" +
+            Number(o.cost).toFixed(2) +
+            " • <strong>" +
+            o.status +
+            '</strong><div class="muted">' +
+            o.link +
+            "</div></div>"
+        );
+        const depositHtml = myDeposits.map(
+          (d) =>
+            '<div class="history-item"><strong>Deposit:</strong> ₹' +
+            Number(d.amount).toFixed(2) +
+            " • UTR: " +
+            d.utr +
+            " • <strong>" +
+            d.status +
+            "</strong></div>"
+        );
+        const combined = orderHtml.concat(depositHtml).join("");
+        $("historyContainer").innerHTML =
+          combined || '<div class="history-item muted">No orders or deposits yet.</div>';
+      }
+
+      $("menuBtn").addEventListener("click", function () {
+        $("drawer").classList.toggle("hidden");
+      });
+      $("drawerPanelBtn").addEventListener("click", function () {
+        $("clientEmailCard").classList.add("hidden");
+        $("ownerAuthCard").classList.add("hidden");
+        $("drawer").classList.add("hidden");
+      });
+      $("drawerSwitchClientBtn").addEventListener("click", function () {
+        $("clientEmailInput").value = state.activeEmail;
+        $("clientEmailCard").classList.remove("hidden");
+        $("ownerAuthCard").classList.add("hidden");
+        $("drawer").cl
