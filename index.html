@@ -1,5 +1,5 @@
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -353,5 +353,286 @@
       width: 100%;
       display: flex;
       align-items: center;
-      gap
-    
+      gap: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: #0f172a;
+    }
+    .g-acc-btn:hover { background: #eff6ff; border-color: #93c5fd; }
+    .g-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #1d4ed8;
+      color: #fff;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .modal-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      color: #0f172a;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-title">Riyan SMM Panel</div>
+      <div class="brand-sub">BOOST YOUR SOCIAL MEDIA</div>
+    </div>
+    <div class="top-right">
+      <span class="pill" id="rolePill">Guest</span>
+      <span class="pill" id="balPill">₹0.00</span>
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <div class="drawer hidden" id="drawer">
+    <button type="button" class="btn-sm btn-dark" id="goSignInBtn" style="margin:0;">Sign In</button>
+    <button type="button" class="btn-sm btn-dark" id="goSignUpBtn" style="margin:0;">Sign Up (Google / Email)</button>
+    <button type="button" class="btn-sm btn-dark" id="goForgotBtn" style="margin:0;">Forgot Password</button>
+    <button type="button" class="btn-sm btn-dark" id="goOwnerBtn" style="margin:0;">Owner Access</button>
+    <button type="button" class="btn-sm btn-dark hidden" id="logoutBtn" style="margin:0;">Logout</button>
+  </div>
+
+  <div class="container">
+    <div id="loginScreen">
+      <div class="hero-copy">
+        <div class="hero-line-1">The best SMM panel</div>
+        <div class="hero-line-2">you will need! <span>Since 2026</span></div>
+      </div>
+
+      <div class="input-pill">
+        <span class="icon-circle">👤</span>
+        <input id="liEmail" type="email" placeholder="Email" autocomplete="email" />
+      </div>
+
+      <div class="input-pill">
+        <span class="icon-circle">🔒</span>
+        <input id="liPass" type="password" placeholder="Password" autocomplete="current-password" />
+      </div>
+
+      <button type="button" class="btn-green-pill" id="signInBtn">Sign in</button>
+
+      <div class="remember-wrap">
+        <label class="remember-label" for="rememberMe">
+          <input id="rememberMe" type="checkbox" />
+          <span>Remember Me</span>
+        </label>
+      </div>
+
+      <div class="forgot-wrap">
+        <button type="button" class="link-plain" id="openForgotBtn">Forgot password?</button>
+      </div>
+
+      <button type="button" class="google-pill" id="googleLoginBtn">
+        <span class="g-mark">G</span>
+        <span>Login with Google</span>
+      </button>
+
+      <div class="signup-block">
+        <div class="signup-q">Do not have an account?</div>
+        <button type="button" class="google-pill" id="googleSignUpBtn" style="margin-bottom:10px;">
+          <span class="g-mark">G</span>
+          <span>Sign up with Google</span>
+        </button>
+        <button type="button" class="btn-green-pill" id="openSignUpBtn">Sign up with Email</button>
+      </div>
+
+      <div id="loginMsg"></div>
+
+      <div style="text-align:center;margin-top:14px;">
+        <button type="button" class="link-plain" id="openOwnerLink">Owner Access</button>
+      </div>
+
+      <div class="scene-footer">
+        <div class="social-strip">
+          <span>f</span>
+          <span>𝕏</span>
+          <span>✈</span>
+          <span>◎</span>
+          <span>▶</span>
+        </div>
+        <div style="font-size:12px;color:#dbeafe;">
+          UPI: <strong>Haquedeepika@fam</strong> • WhatsApp: <strong>+91 91264 34376</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card hidden" id="signUpScreen">
+      <h3 style="margin:0 0 6px;">Create Client Account</h3>
+
+      <button type="button" class="google-pill" id="googleSignUpCardBtn" style="margin-top:8px;">
+        <span class="g-mark">G</span>
+        <span>Sign up with Google</span>
+      </button>
+
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:14px 0;" />
+
+      <label for="suEmail">Email से साइन अप करें</label>
+      <input id="suEmail" type="email" placeholder="yourname@gmail.com" />
+      <label for="suPass">Password (optional - auto set if blank)</label>
+      <input id="suPass" type="password" placeholder="e.g. Riyan#9126" />
+      <button type="button" class="btn-sm btn-green-pill" id="createAccBtn">Sign up</button>
+      <button type="button" class="btn-sm btn-dark" id="backLogin1">Back to Sign in</button>
+      <div id="signUpMsg"></div>
+    </div>
+
+    <div class="panel-card hidden" id="forgotScreen">
+      <h3 style="margin:0 0 6px;">Forgot Password</h3>
+      <div class="hint">अपना ईमेल डालकर नया पासवर्ड तुरंत सेट करें।</div>
+      <label for="fpEmail">Account Email</label>
+      <input id="fpEmail" type="email" placeholder="yourname@gmail.com" />
+      <label for="fpPass">New Password</label>
+      <input id="fpPass" type="password" placeholder="New password" />
+      <button type="button" class="btn-sm btn-blue" id="resetPassBtn">Reset Password</button>
+      <button type="button" class="btn-sm btn-dark" id="backLogin2">Back to Sign in</button>
+      <div id="fpMsg"></div>
+    </div>
+
+    <div class="panel-card hidden" id="ownerScreen">
+      <h3 style="margin:0 0 6px;">Owner Restricted Access</h3>
+      <label for="ownEmail">Owner Email</label>
+      <input id="ownEmail" type="email" placeholder="owner@gmail.com" />
+      <label for="ownPass">Owner Password</label>
+      <input id="ownPass" type="password" placeholder="Owner password" />
+      <label for="ownPin">Security PIN</label>
+      <input id="ownPin" type="password" placeholder="4-6 digit PIN" />
+      <button type="button" class="btn-sm btn-blue" id="ownUnlockBtn">Save & Unlock Owner Panel</button>
+      <button type="button" class="btn-sm btn-dark" id="backLogin3">Back to Sign in</button>
+      <div id="ownMsg"></div>
+    </div>
+
+    <div class="panel-card hidden" id="dashboardScreen">
+      <div id="welcomeBar" class="item" style="margin-top:0;margin-bottom:12px;background:#0f172a;">
+        Logged in as: <strong id="activeUserLabel">-</strong>
+      </div>
+
+      <div id="depositBox">
+        <h3 style="margin:0 0 8px;">Add Funds via UPI</h3>
+        <div class="qr-box">
+          <img
+            id="qrImg"
+            src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=upi%3A%2F%2Fpay%3Fpa%3DHaquedeepika%40fam%26pn%3DRiyan%2520SMM%2520Panel%26cu%3DINR"
+            alt="UPI Payment QR"
+          />
+          <div style="font-size:13px;color:#cbd5e1;margin-bottom:6px;">UPI ID:</div>
+          <div class="upi-chip" id="upiLabel">Haquedeepika@fam</div>
+        </div>
+        <label for="depAmt">Amount (₹)</label>
+        <input id="depAmt" type="number" min="1" placeholder="100" />
+        <label for="depUtr">UTR / Reference ID</label>
+        <input id="depUtr" type="text" placeholder="12-digit UTR" />
+        <button type="button" class="btn-sm btn-green-pill" id="depSubmitBtn">Submit Deposit Request</button>
+        <div id="depMsg"></div>
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
+      </div>
+
+      <h3 style="margin:0 0 8px;">Place New Order</h3>
+      <label for="svcSelect">Select Service</label>
+      <select id="svcSelect"></select>
+      <label for="ordLink">Target Link / Username</label>
+      <input id="ordLink" type="text" placeholder="https://instagram.com/yourpage" />
+      <label for="ordQty">Quantity</label>
+      <input id="ordQty" type="number" min="1" value="100" />
+      <div style="margin-top:10px;font-size:14px;">
+        Total: <strong id="ordTotal">₹0.00</strong>
+      </div>
+      <button type="button" class="btn-sm btn-blue" id="ordSubmitBtn">Place Order</button>
+      <div id="ordMsg"></div>
+
+      <div id="ownerBox" class="hidden">
+        <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
+        <h3 style="margin:0 0 8px;">Owner Controls</h3>
+        <button type="button" class="btn-sm btn-green-pill" id="ownerAddBalBtn">+ Add ₹1,000 Test Balance</button>
+        <div id="ownToolMsg"></div>
+
+        <h4 style="margin:16px 0 6px;">Pending Deposits</h4>
+        <div id="pendingList"></div>
+
+        <h4 style="margin:16px 0 6px;">Add Service (Rate per 1000)</h4>
+        <input id="svcName" type="text" placeholder="Service name" />
+        <input id="svcRate" type="number" min="1" step="0.1" placeholder="Rate per 1000 (₹)" style="margin-top:8px;" />
+        <button type="button" class="btn-sm btn-blue" id="addSvcBtn">Add Service</button>
+      </div>
+
+      <hr style="border:0;border-top:1px solid rgba(255,255,255,0.12);margin:18px 0;" />
+      <h3 style="margin:0 0 8px;">Orders & Deposits</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="googleModal">
+    <div class="modal-card">
+      <div style="font-weight:800;font-size:18px;color:#0f172a;">Choose a Google Account</div>
+      <div style="font-size:13px;color:#475569;margin-top:4px;">to continue to <strong>Riyan SMM Panel</strong></div>
+      <div id="googleAccList"></div>
+      <div style="margin-top:14px;border-top:1px solid #e2e8f0;padding-top:10px;">
+        <div style="font-size:12px;color:#475569;">या कोई नया Google नाम लिखें:</div>
+        <input id="customGoogleHandle" type="text" placeholder="e.g. riyan.official" />
+        <button type="button" class="btn-sm btn-blue" id="confirmCustomGoogleBtn" style="margin-top:8px;">Continue with Google</button>
+      </div>
+      <button type="button" class="btn-sm btn-dark" id="closeGoogleModalBtn" style="background:#e2e8f0;color:#0f172a;">Cancel</button>
+    </div>
+  </div>
+
+  <a
+    class="wa-float"
+    id="waFloat"
+    href="https://wa.me/919126434376?text=Hello%20Riyan%20SMM%20Panel%2C%20mujhe%20help%20chahiye."
+    target="_blank"
+    rel="noopener"
+    aria-label="WhatsApp Support"
+  >WA</a>
+
+  <script>
+    (function () {
+      const CONFIG = {
+        upiId: "Haquedeepika@fam",
+        payeeName: "Riyan SMM Panel",
+        whatsapp: "919126434376",
+        customQrFile: "qr-code.png"
+      };
+      const KEY = "riyan_smm_panel_v7";
+      const defaultServices = [
+        { id: "s1", name: "Instagram Followers (Fast)", rate: 120 },
+        { id: "s2", name: "Instagram Likes (Real)", rate: 35 },
+        { id: "s3", name: "Telegram Post Views", rate: 15 },
+        { id: "s4", name: "YouTube Views (Retention)", rate: 140 }
+      ];
+      let memoryFallback = null;
+
+      function defaultState() {
+        return {
+          owner: null,
+          clients: [],
+          services: defaultServices.slice(),
+          deposits: [],
+          orders: [],
+          session: null,
+          rememberedEmail: ""
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(KEY);
+          if (!raw) {
+            const init = defaultState();
+            saveState(init);
+            return init;
+          }
+          return
